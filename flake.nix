@@ -8,10 +8,20 @@
       url = "github:oxalica/rust-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    treefmt-nix.url = "github:numtide/treefmt-nix";
+    treefmt-nix.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = { self, nixpkgs, flake-utils, rust-overlay }:
-    flake-utils.lib.eachDefaultSystem (system:
+  outputs =
+    {
+      self,
+      nixpkgs,
+      flake-utils,
+      rust-overlay,
+      treefmt-nix,
+    }:
+    flake-utils.lib.eachDefaultSystem (
+      system:
       let
         overlays = [ (import rust-overlay) ];
         pkgs = import nixpkgs {
@@ -19,7 +29,10 @@
         };
 
         rustToolchain = pkgs.rust-bin.stable.latest.default.override {
-          extensions = [ "rust-src" "rust-analyzer" ];
+          extensions = [
+            "rust-src"
+            "rust-analyzer"
+          ];
         };
 
         nativeBuildInputs = with pkgs; [
@@ -55,6 +68,8 @@
 
       in
       {
+        legacyPackages = pkgs;
+
         devShells.default = pkgs.mkShell {
           inherit buildInputs nativeBuildInputs;
 
@@ -98,6 +113,15 @@
           type = "app";
           program = "${self.packages.${system}.default}/bin/skalnix";
         };
+
+        formatter =
+          let
+            fmt = treefmt-nix.lib.evalModule pkgs {
+              programs.rustfmt.enable = true;
+              programs.nixfmt.enable = true;
+            };
+          in
+          fmt.config.build.wrapper;
       }
     );
 }
