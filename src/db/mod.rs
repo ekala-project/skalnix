@@ -14,8 +14,7 @@ impl Database {
     pub async fn new(db_path: PathBuf) -> Result<Self> {
         // Ensure parent directory exists
         if let Some(parent) = db_path.parent() {
-            std::fs::create_dir_all(parent)
-                .context("Failed to create database directory")?;
+            std::fs::create_dir_all(parent).context("Failed to create database directory")?;
         }
 
         let db_url = format!("sqlite://{}?mode=rwc", db_path.display());

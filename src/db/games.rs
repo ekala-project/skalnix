@@ -89,11 +89,7 @@ pub async fn update_game_installed(
     installed: bool,
     store_path: Option<String>,
 ) -> Result<()> {
-    let now = if installed {
-        Some(Utc::now())
-    } else {
-        None
-    };
+    let now = if installed { Some(Utc::now()) } else { None };
 
     sqlx::query(
         r#"

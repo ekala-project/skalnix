@@ -1,6 +1,6 @@
 use clap::Parser;
 use iced::Task;
-use tracing_subscriber::{fmt, prelude::*, EnvFilter};
+use tracing_subscriber::{EnvFilter, fmt, prelude::*};
 
 mod db;
 mod models;
