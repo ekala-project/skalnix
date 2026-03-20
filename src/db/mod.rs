@@ -2,6 +2,8 @@ use anyhow::{Context, Result};
 use sqlx::sqlite::SqlitePool;
 use std::path::PathBuf;
 
+pub mod games;
+
 /// Database connection pool
 pub struct Database {
     pool: SqlitePool,
